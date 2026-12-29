@@ -141,3 +141,4 @@ body:not(.own) #bar{display:none}body:not(.own) .in{padding-bottom:clamp(44px,8v
 .team a{padding-inline-end:24px}.team a svg{position:absolute;top:7px;inset-inline-end:0;width:11px;height:11px;fill:var(--b);transition:transform .2s}.team a b{transition:color .2s}
 @media(hover:hover){.team a:hover b{color:var(--b)}.team a:hover svg{transform:translate(2px,-2px)}}
 @media(max-width:640px){.team{margin-inline:16px;padding-top:20px}.team ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.team b{font-size:15.5px}.team .m{font-size:17px}.team a{padding-inline-end:18px;min-height:44px}.team a svg{top:5px;width:10px;height:10px}}
+.jobs b small{display:block;margin-top:4px;font:500 20px/1.2 Handjet,monospace;color:#8ec9ff;transition:color .2s .08s}.row1.on b small{color:var(--k)}
