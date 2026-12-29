@@ -26,7 +26,9 @@ const coverOf=w=>w.cover||w.files?.[0]?.t;
 // Covers keep one shape, 1920 x 1502. All of them show at once when that leaves them big enough; otherwise the room scrolls, with part of the next row in sight.
 function fitWork(){const e=world.querySelector('.work');if(!e)return;const n=W6.length,g=parseFloat(getComputedStyle(e).getPropertyValue('--gap')),W=e.clientWidth-24,H=e.clientHeight-24,K=1920/1502;if(W<50||H<50)return;
   let c=1,w=0;for(let k=1;k<=n;k++){const R=Math.ceil(n/k),x=Math.min((W-g*(k-1))/k,(H-g*(R-1))/R*K);if(x>w){w=x;c=k}}
-  const all=w>=150&&(w*c+g*(c-1)>W*.82||n<3&&W>700);
+  // the fewest columns that fill the room from side to side and still show every row
+  if(n>2)for(let k=c;k<=n;k++){const x=(W-g*(k-1))/k,R=Math.ceil(n/k);if(x/K*R+g*(R-1)<=H+1){w=x;c=k;break}}
+  const all=w>=150&&(n>2||W>700);
   if(!all){c=2;w=(W-g)/2;while(c<5&&W>700&&w/K>H/1.6){c++;w=(W-g*(c-1))/c}}
   e.style.setProperty('--c',c);e.style.setProperty('--cw',Math.floor(w*100)/100+'px');e.classList.toggle('sc',!all);more(e)}
 const more=e=>{e.classList.toggle('more',e.scrollTop+e.clientHeight<e.scrollHeight-14);aim()};
