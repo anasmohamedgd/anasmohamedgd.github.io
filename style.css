@@ -129,3 +129,6 @@ html:not(.edge) .blue :is(a,button,label,input,[data-go],[data-open],#pad),html:
 @media(prefers-reduced-motion:reduce){#way svg{animation:none!important}}
 @media(pointer:coarse){#map::before{content:"";position:absolute;inset:-12px -8px -12px -14px;z-index:-1}}
 body:not(.own) #bar{display:none}body:not(.own) .in{padding-bottom:clamp(44px,8vh,80px)}
+
+/* phone: a smaller name and smaller buttons, so a long name never runs under them */
+@media(max-width:640px){.ph{gap:6px;padding-inline:16px}.ph h2{font-size:18px;line-height:1.2;overflow-wrap:anywhere}.ph .m{font-size:16px;line-height:1.2}.ph .btn,.ph:has(.be) .btn{padding:0 9px;min-height:40px;font-size:12.5px!important}.ph>div{margin-inline-end:4px}}
