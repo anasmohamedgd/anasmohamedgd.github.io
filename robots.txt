@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anasmohamedgd.github.io/sitemap.xml
